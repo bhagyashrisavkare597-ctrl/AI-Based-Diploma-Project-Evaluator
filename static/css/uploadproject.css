@@ -1,0 +1,74 @@
+.upload-project {
+    width: 580px;
+    margin: 25px auto;
+    margin-left: 555px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.upload-project h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 35px;
+    font-family: Tahoma;
+    color: #34415a;
+}
+
+.upload-project form p {
+    margin-bottom: 18px;
+}
+
+.upload-project label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.upload-project input,
+.upload-project textarea,
+.upload-project select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.upload-project textarea {
+    min-height: 20px;
+    resize: vertical;
+}
+
+.upload-project input:focus,
+.upload-project textarea:focus,
+.upload-project select:focus {
+    outline: none;
+    border-color: #4f46e5;
+}
+
+.upload-project input[type="file"] {
+    padding: 9px;
+    background: #f8fafc;
+}
+
+.upload-project input[type="submit"] {
+    width: 50%;
+    margin-left: 130px;
+    margin-top: 10px;
+    padding: 13px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.upload-project input[type="submit"]:hover {
+    background: #3730a3;
+}

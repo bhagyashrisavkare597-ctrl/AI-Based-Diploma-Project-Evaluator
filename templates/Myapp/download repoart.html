@@ -1,0 +1,29 @@
+{% extends 'Myapp/dashboard.html' %}
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/download report.css' %}" rel="stylesheet">
+<div class="download-reports">
+
+    <h2>Download Reports</h2>
+
+    {% for project in projects %}
+
+    <div class="report-row">
+
+        <span class="project-title">
+            {{ project.Project_Title }}
+        </span>
+
+        <a
+            href="{% url 'download_evaluation_report' project.id %}"
+            class="download-btn"
+        >
+            Evaluation PDF
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+{% endblock %}

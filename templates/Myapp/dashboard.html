@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Evaluator Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="{% static 'css/dashboard.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="menu">
+
+        <!-- Logo / Title -->
+        <h2>
+            <i class="fa-solid fa-graduation-cap"></i>
+            AI Evaluator
+        </h2>
+
+        <!-- Welcome -->
+        <p>
+            <i class="fa-solid fa-user"></i>
+            Welcome, {{ request.user.username }}
+        </p>
+
+        <!-- Sidebar Menu -->
+        <ul>
+
+            <!-- Dashboard -->
+            <li class="active">
+                <button>
+                    <a href="{% url 'Mainpage' %}">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </button>
+            </li>
+
+            <!-- My Profile -->
+            <li>
+                <button>
+                    <a href="{% url 'profile' %}">
+                        <i class="fa-solid fa-user"></i>
+                        My Profile
+                    </a>
+                </button>
+            </li>
+
+            <!-- Upload Project -->
+            <li>
+                <button>
+                    <a href="{% url 'upload_project' %}">
+                        <i class="fa-solid fa-upload"></i>
+                        Upload Project
+                    </a>
+                </button>
+            </li>
+
+            <!-- Evaluate Project -->
+            <li>
+                <button>
+                    <a href="{% url 'evaluate' %}">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        Evaluate Project
+                    </a>
+                </button>
+            </li>
+
+            <!-- My Evaluations -->
+            <li>
+                <button>
+                    <a href="{% url 'evaluations' %}">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        My Evaluations
+                    </a>
+                </button>
+            </li>
+
+            <!-- Feedback & Scores -->
+            <li>
+                <button>
+                    <a href="{% url 'feedback' %}">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Feedback &amp; Scores
+                    </a>
+                </button>
+            </li>
+
+            <!-- Download Reports -->
+            <li>
+                <button>
+                    <a href="{% url 'reports' %}">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        Download Reports
+                    </a>
+                </button>
+            </li>
+
+            <!-- Evaluation History -->
+            <li>
+                <button>
+                    <a href="{% url 'history' %}">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Evaluation History
+                    </a>
+                </button>
+            </li>
+
+            <!-- Logout -->
+            <li>
+                <button>
+                    <a href="{% url 'logout' %}">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </button>
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+
+<!-- Child Page Content -->
+{% block child_block %}
+
+
+{% endblock %}
+
+
+</body>
+</html>

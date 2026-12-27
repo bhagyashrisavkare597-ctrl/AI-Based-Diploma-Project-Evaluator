@@ -1,0 +1,14 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/uploadproject.css' %}" rel="stylesheet">
+<div class="upload-project">
+    <h2>Upload-Project</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Upload-Project">
+    </form>
+</div>
+{% endblock %}

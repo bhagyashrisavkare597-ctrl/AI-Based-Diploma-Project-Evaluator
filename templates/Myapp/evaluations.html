@@ -1,0 +1,31 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/evalutions.css' %}" rel="stylesheet">
+<div class="evaluation-page">
+    <div class="evaluate-container">
+    <h1>My Evaluations</h1>
+        {% for project in projects %}
+        <div class="evaluation-list-card">
+            <div>
+            <h2>{{ project.Project_Title}}</h2>
+            <p><strong>Student:</strong>{{ project.student.username}}</p>
+            <p><strong>Domain:</strong>{{ project.Domain}}</p>
+            <p><strong>Technologies:</strong>{{ project.Technologies}}</p>
+            <p><strong>Submitted:</strong>{{ project.Submitted_at|date:"d M Y"}}</p>
+
+            </div>
+               <a href="{% url 'ai_evaluate_project' project.id %}"
+                  class="view-evaluation-btn">View Evaluation</a>
+        </div>
+
+       {% empty %}
+        <div class="no-project">
+            <h3>No Projects Found</h3>
+            <p>You Have Not Submitted Any Project Yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/profile.css' %}" rel="stylesheet">
+<div class="profile-card">
+    <h2>My Profile</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+{% endblock %}

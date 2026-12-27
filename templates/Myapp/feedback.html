@@ -1,0 +1,42 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/feedback.css' %}" rel="stylesheet">
+{% for evaluation in evaluations %}
+
+<div class="evaluation-card">
+
+    <h2>{{ evaluation.project.Project_Title }}</h2>
+
+    <h3>Scores</h3>
+
+    <ul>
+        <li>Code Quality: {{ evaluation.Code_Quality }}/25</li>
+        <li>Functionality: {{ evaluation.Functionality }}/25</li>
+        <li>Innovation: {{ evaluation.Innovation }}/20</li>
+        <li>UI/UX: {{ evaluation.UI_UX }}/15</li>
+        <li>Documentation: {{ evaluation.Documentation }}/15</li>
+        <li>
+            <strong>Total Score:
+                {{ evaluation.Total_Score }}/100
+            </strong>
+        </li>
+    </ul>
+
+    <h3>AI Feedback</h3>
+
+    <ul>
+        {% for feedback in evaluation.Feedback.splitlines %}
+            <li>{{ feedback }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% empty %}
+
+<p>No evaluation available.</p>
+
+{% endfor %}
+{% endblock %}

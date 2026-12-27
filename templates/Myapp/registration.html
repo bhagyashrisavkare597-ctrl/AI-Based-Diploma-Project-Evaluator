@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>form</title>
+    <link href="{% static 'css/regis.css' %}" rel="stylesheet">
+</head>
+<body>
+<div class="form-container">
+    <h2>Student Registration</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{form.as_p}}
+             {% if error %}
+        <p style="color:red;">{{ error }}</p>
+            {% endif %}
+            <input type="submit" value="Submit">
+        </form>
+</div>
+</body>
+</html>

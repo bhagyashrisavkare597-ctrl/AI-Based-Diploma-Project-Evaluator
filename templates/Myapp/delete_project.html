@@ -1,0 +1,11 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+
+<form method="POST" action="{% url 'delete_project' project.id %}">
+    {% csrf_token %}
+    <button type="submit" class="delete-btn">
+        Delete
+    </button>
+</form>
+{% endblock %}

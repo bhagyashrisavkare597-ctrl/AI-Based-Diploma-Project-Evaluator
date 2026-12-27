@@ -1,0 +1,193 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/history.css' %}" rel="stylesheet">
+
+<div class="history-page">
+
+    <div class="history-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+                <h1>Evaluation History</h1>
+
+                <p>
+                    View your previously evaluated projects and scores.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- EVALUATIONS -->
+
+        {% for evaluation in evaluations %}
+
+        <div class="history-card">
+
+            <!-- TOP SECTION -->
+
+            <div class="card-top">
+
+                <div class="project-info">
+
+                    <h2>
+                        {{ evaluation.project.Project_Title }}
+                    </h2>
+
+                    <p>
+                        <strong>Domain:</strong>
+                        {{ evaluation.project.Domain }}
+                    </p>
+
+                    <p>
+                        <strong>Technologies:</strong>
+                        {{ evaluation.project.Technologies }}
+                    </p>
+
+                    <p class="evaluated-date">
+                        Evaluated:
+                        {{ evaluation.evaluated_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                </div>
+
+
+                <!-- TOTAL SCORE -->
+
+                <div class="total-score-box">
+
+                    <span class="score-label">
+                        Total Score
+                    </span>
+
+                    <span class="total-score">
+                        {{ evaluation.Total_Score }}
+                    </span>
+
+                    <span class="score-out-of">
+                        /100
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCORES -->
+
+            <div class="scores-container">
+
+                <div class="score-item">
+
+                    <span>Code Quality</span>
+
+                    <strong>
+                        {{ evaluation.Code_Quality }}/25
+                    </strong>
+
+                </div>
+
+
+                <div class="score-item">
+
+                    <span>Functionality</span>
+
+                    <strong>
+                        {{ evaluation.Functionality }}/25
+                    </strong>
+
+                </div>
+
+
+                <div class="score-item">
+
+                    <span>Innovation</span>
+
+                    <strong>
+                        {{ evaluation.Innovation }}/20
+                    </strong>
+
+                </div>
+
+
+                <div class="score-item">
+
+                    <span>UI/UX</span>
+
+                    <strong>
+                        {{ evaluation.UI_UX }}/15
+                    </strong>
+
+                </div>
+
+
+                <div class="score-item">
+
+                    <span>Documentation</span>
+
+                    <strong>
+                        {{ evaluation.Documentation }}/15
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="history-actions">
+
+                <a
+                    href="{% url 'ai_evaluate_project' evaluation.project.id %}"
+                    class="view-btn"
+                >
+                    View Evaluation
+                </a>
+
+
+                <a
+                    href="{% url 'download_evaluation_report' evaluation.project.id %}"
+                    class="download-btn"
+                >
+                    Download PDF
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <!-- NO HISTORY -->
+
+        <div class="empty-history">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h2>No Evaluation History</h2>
+
+            <p>
+                Your evaluated projects will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+{% endblock %}

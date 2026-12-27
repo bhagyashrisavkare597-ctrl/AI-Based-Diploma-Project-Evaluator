@@ -1,0 +1,224 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+
+<link href="{% static 'css/reports.css' %}" rel="stylesheet">
+
+<div class="reports-container">
+
+    <h1>Download Reports</h1>
+
+    {% for project in projects %}
+
+    <div class="report-row">
+
+        <!-- Project Title -->
+        <div class="project-title">
+            {{ project.Project_Title }}
+        </div>
+
+        <!-- Report Buttons -->
+        <div class="report-buttons">
+
+            <!-- Evaluation PDF Button -->
+            <a
+                href="{% url 'download_evaluation_report' project.id  %}"
+                class="download-btn"
+            >
+                📄 Evaluation PDF
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="no-projects">
+        <p>No projects available.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<style>
+
+/* Main Container */
+.reports-container {
+    padding: 40px;
+}
+
+
+/* Page Heading */
+.reports-container h1 {
+    margin-bottom: 30px;
+    font-size: 38px;
+    color: #172033;
+}
+
+
+/* Report Row */
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: white;
+
+    padding: 22px 25px;
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+
+/* Row Hover */
+.report-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Project Title */
+.project-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #172033;
+}
+
+
+/* Buttons Container */
+.report-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Common Button Style */
+.report-buttons a {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+
+    white-space: nowrap;
+}
+
+
+/* Evaluation PDF Button */
+.download-btn {
+    background: #4f46e5;
+    color: white;
+}
+
+
+/* Evaluation PDF Hover */
+.download-btn:hover {
+    background: #3730a3;
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* College Report Button */
+.college-report-btn {
+    background: #198754;
+    color: white;
+}
+
+
+/* College Report Hover */
+.college-report-btn:hover {
+    background: #146c43;
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* No Projects */
+.no-projects {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
+    color: #666;
+
+    font-size: 17px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 900px) {
+
+    .report-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .report-buttons {
+        width: 100%;
+
+        flex-wrap: wrap;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .reports-container {
+        padding: 20px;
+    }
+
+    .reports-container h1 {
+        font-size: 30px;
+    }
+
+    .report-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    .report-buttons a {
+        text-align: center;
+
+        width: 100%;
+
+        box-sizing: border-box;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+

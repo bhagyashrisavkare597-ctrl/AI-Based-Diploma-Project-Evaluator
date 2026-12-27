@@ -1,0 +1,368 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #172033;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 60px;
+    background: #1b293f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 45px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.logo-text h2 {
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.logo-text span {
+    font-size: 9px;
+    color: #9da8b8;
+    display: block;
+    margin-top: -4px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #2d6df6;
+}
+
+.navbar nav a.active {
+    color: #2d6df6;
+}
+
+
+/* =========================
+   LOGIN / SIGNUP BUTTON
+========================= */
+
+.btn {
+    padding: 10px 25px;
+    border-radius: 10px;
+}
+
+.login {
+    background: white;
+    color: #2563eb !important;
+    border: 2px solid #2563eb;
+}
+
+.login:hover {
+    background: #2563eb;
+    color: white !important;
+}
+
+.signup {
+    background: #2867e8;
+    color: white !important;
+}
+
+.signup:hover {
+    background: #174fc4;
+}
+
+
+/* =========================
+   ABOUT HERO
+========================= */
+
+.about-hero {
+    min-height: 390px;
+    background: linear-gradient(
+        135deg,
+        #1b293f,
+        #263d61
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about-hero-content {
+    max-width: 900px;
+}
+
+.about-hero h1 {
+    color: white;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-hero p {
+    color: #dce4f2;
+    font-size: 19px;
+    max-width: 750px;
+    margin: auto;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: #172b4d;
+}
+
+.section-line {
+    width: 45px;
+    height: 4px;
+    background: #2867e8;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+
+/* =========================
+   ABOUT PROJECT
+========================= */
+
+.about-section {
+    padding: 75px 10%;
+    background: white;
+}
+
+.about-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-text {
+    font-size: 17px;
+    color: #555;
+    text-align: justify;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+.about-text strong {
+    color: #2867e8;
+}
+
+
+/* =========================
+   PROBLEM STATEMENT
+========================= */
+
+.problem-section {
+    padding: 75px 10%;
+    background: #f5f8fc;
+}
+
+.problem-content {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.problem-content p {
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   OUR SOLUTION
+========================= */
+
+.solution-section {
+    padding: 75px 8%;
+    background: white;
+}
+
+.solution-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.solution-card {
+    background: white;
+    padding: 30px 25px;
+    text-align: center;
+
+    border: 1px solid #e2e6ec;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+.solution-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.solution-card h3 {
+    color: #1d4ed8;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.solution-card p {
+    color: #666;
+    font-size: 15px;
+}
+
+
+/* =========================
+   OBJECTIVE
+========================= */
+
+.objective-section {
+    padding: 75px 15%;
+    background: #f5f8fc;
+    text-align: center;
+}
+
+.objective-section p {
+    max-width: 950px;
+    margin: auto;
+    font-size: 17px;
+    color: #555;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #1b293f;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #c4ccd8;
+    font-size: 14px;
+}
+
+.footer-line {
+    width: 80px;
+    height: 2px;
+    background: #2867e8;
+    margin: 15px auto;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .about-hero h1 {
+        font-size: 38px;
+    }
+
+    .solution-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar nav a {
+        font-size: 15px;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+
+    .about-hero p {
+        font-size: 16px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .about-section,
+    .problem-section,
+    .solution-section,
+    .objective-section {
+        padding: 50px 7%;
+    }
+}

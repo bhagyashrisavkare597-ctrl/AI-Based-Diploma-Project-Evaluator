@@ -1,0 +1,206 @@
+{% extends 'Myapp/dashboard.html' %}
+
+{% block child_block %}
+{% load static %}
+<link href="{% static 'css/dashboardmain.css' %}" rel="stylesheet">
+
+<!-- Top Header -->
+<header class="top-header">
+
+    <!-- Left Side -->
+    <div class="header-left">
+
+        <button class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+
+    <!-- Right Side -->
+    <div class="header-right">
+
+        <!-- Notification -->
+        <div class="notification">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span class="notification-count">
+                3
+            </span>
+
+        </div>
+
+
+        <!-- Divider -->
+        <div class="header-divider"></div>
+
+
+        <!-- User Profile -->
+        <div class="user-profile">
+
+            <div class="profile-image">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <div class="user-details">
+
+                <strong>
+                    <a href="/profile">{{ request.user.username }}</a>
+                </strong>
+
+                <span>
+                    Student
+                </span>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="main-content">
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+
+        <div class="welcome-text">
+
+            <p>Welcome back,</p>
+
+            <h1>
+                {{ request.user.username }}
+                <span>👋</span>
+            </h1>
+
+            <p>
+                Upload your project and get it evaluated by our
+                <br>
+                AI system to receive detailed feedback and score.
+            </p>
+
+        </div>
+
+
+
+    </section>
+
+
+    <!-- Feature Cards -->
+    <section class="stats-container">
+
+
+        <!-- Projects Uploaded -->
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+
+            <div class="stat-info">
+
+                <span class="stat-title">
+                    Projects Uploaded
+                </span>
+
+                <h2>
+                    {{ total_projects }}
+                </h2>
+
+                <span class="stat-subtitle">
+                    Total Projects
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Projects Evaluated -->
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+            <div class="stat-info">
+
+                <span class="stat-title">
+                    Projects Evaluated
+                </span>
+
+                <h2>
+                    {{ evaluated_projects }}
+                </h2>
+
+                <span class="stat-subtitle">
+                    Total Evaluated
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Average Score -->
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <div class="stat-info">
+
+                <span class="stat-title">
+                    Average Score
+                </span>
+
+                <h2>
+                    {{ average_score }}%
+                </h2>
+
+                <span class="stat-subtitle">
+                    Your Average Score
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Highest Score -->
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="stat-info">
+
+                <span class="stat-title">
+                    Highest Score
+                </span>
+
+                <h2>
+                    {{ highest_score }}%
+                </h2>
+
+                <span class="stat-subtitle">
+                    Your Best Score
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+{% endblock %}

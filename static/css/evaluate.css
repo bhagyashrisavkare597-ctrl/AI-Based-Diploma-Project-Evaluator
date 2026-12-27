@@ -1,0 +1,83 @@
+.evaluate-container{
+    padding: 30px;
+    margin-left: 300px;
+}
+.evaluate-container h2{
+    margin-left: 30px;
+    font-size: 35px;
+    color: #1f2937;
+    margin-bottom: 25px;
+}
+.evaluate-container > div{
+    width: 100%;
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #e1e5eb;
+}
+.evaluate-container h3{
+    color: indianred;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.evaluate-container p{
+    color: #2563eb;
+    font-size: 15px;
+    margin: 9px 0;
+}
+
+.evaluate-container p b{
+    color: #555555;
+    font-size: 18px;
+}
+.evaluate-container a{
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    margin-top: 12px;
+    margin-left: 10px;
+    font-weight: 600;
+    width: 30px;
+}
+.evaluate-container a:first-of-type{
+    width: 30%;
+    text-align: center;
+    background: #7f1d1d;
+    color: white;
+}
+.evaluate-container a:first-of-type:hover{
+    background: #a00000;
+}
+.evaluate-container a:last-of-type{
+    width: 30%;
+    text-align: center;
+    background: #34415a;
+    color: white;
+}
+
+.evaluate-container a:last-of-type:hover{
+    background: #1f2b3d;
+}
+.evaluate-container hr{
+    display: none;
+}
+
+.delete-btn {
+    background: midnightblue;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 30%;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    background: #273469;
+}
